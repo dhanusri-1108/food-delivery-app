@@ -2,6 +2,15 @@ export const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
 ).replace(/\/+$/, "");
 
+export function resolveImageUrl(image) {
+  if (!image) return "";
+  if (/^https?:\/\//i.test(image)) {
+    return image;
+  }
+  const normalizedPath = image.startsWith("/") ? image : `/${image}`;
+  return `${API_URL}${normalizedPath}`;
+}
+
 export function formatPrice(amount) {
   return `₹${Number(amount || 0).toLocaleString("en-IN")}`;
 }

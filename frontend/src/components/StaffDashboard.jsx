@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { apiFetch, formatPrice, formatTime } from "../api.js";
+import { apiFetch, formatPrice, formatTime, resolveImageUrl } from "../api.js";
 
 const EMPTY_FORM = {
   name: "",
@@ -512,7 +512,7 @@ export default function StaffDashboard({ token, user, onLogout, onUnauthorized }
                   {foods.map((food) => (
                     <div key={food.id} className="staff-food-row">
                       <img
-                        src={food.image}
+                        src={resolveImageUrl(food.image)}
                         alt={food.name}
                         className="cart-thumb"
                       />

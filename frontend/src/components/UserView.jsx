@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { apiFetch, formatPrice, formatTime } from "../api.js";
+import { apiFetch, formatPrice, formatTime, resolveImageUrl } from "../api.js";
 
 export default function UserView({ token, user, onLogout, onUnauthorized }) {
   const [activeTab, setActiveTab] = useState("menu"); // "menu" | "orders"
@@ -440,7 +440,7 @@ export default function UserView({ token, user, onLogout, onUnauthorized }) {
                         <article key={food.id} className="food-card">
                           <div className="food-media">
                             <img
-                              src={food.image}
+                              src={resolveImageUrl(food.image)}
                               alt={food.name}
                               className="food-img"
                               loading="lazy"
@@ -566,7 +566,7 @@ export default function UserView({ token, user, onLogout, onUnauthorized }) {
                       {cartItems.map((item) => (
                         <li key={item.id} className="cart-item">
                           <img
-                            src={item.image}
+                            src={resolveImageUrl(item.image)}
                             alt=""
                             className="cart-thumb"
                           />

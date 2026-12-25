@@ -20,7 +20,7 @@ app.use(express.json());
 app.use("/images", express.static(path.join(__dirname, "public", "images")));
 
 function buildImageUrl(filename) {
-  return `http://localhost:${PORT}/images/${filename}`;
+  return `/images/${filename}`;
 }
 
 // Seeded accounts (IDs and passwords come from .env)
